@@ -1,0 +1,12 @@
+Corporate Bankruptcy Batch Report | Model=LightGBM | Threshold=0.3
+------------------------------------------------------------------------
+Row 1: prob=0.981 | Bankrupt | Top=Persistent EPS in the Last Four Seasons, Net Income to Total Assets, ROA(C) before interest and depreciation before interest
+Row 2: prob=0.9351 | Bankrupt | Top=Quick Assets/Total Assets, Persistent EPS in the Last Four Seasons, Cash/Total Assets
+Row 3: prob=0.9964 | Bankrupt | Top=Cash/Current Liability, Persistent EPS in the Last Four Seasons, ROA(C) before interest and depreciation before interest
+Row 4: prob=0.9352 | Bankrupt | Top=Net Income to Total Assets, Persistent EPS in the Last Four Seasons, ROA(C) before interest and depreciation before interest
+Row 5: prob=0.4494 | Bankrupt | Top=Retained Earnings to Total Assets, Quick Assets/Total Assets, Cash/Total Assets
+Row 6: prob=0.9652 | Bankrupt | Top=Persistent EPS in the Last Four Seasons, Net Income to Total Assets, Quick Assets/Total Assets
+Row 7: prob=0.4388 | Bankrupt | Top=Total expense/Assets, Persistent EPS in the Last Four Seasons, Net Income to Total Assets
+Row 8: prob=0.0034 | Non-Bankrupt | Top=Cash/Total Assets, Operating Gross Margin, Net Value Per Share (B)
+Row 9: prob=0.0004 | Non-Bankrupt | Top=Current Liability to Assets, Persistent EPS in the Last Four Seasons, Tax rate (A)
+Row 10: prob=0.046 | Non-Bankrupt | Top=Tax rate (A), Cash/Total Assets, CFO to Assets

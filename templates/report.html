@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prediction Report</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; font-size: 0.9rem; }
+    th { background: #f4f6f8; }
+    a { display: inline-block; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <a href="/">← Back to Predictor</a>
+  <h1>{{ mode }} Risk Report</h1>
+  <p><strong>Model:</strong> {{ model_name }} | <strong>Threshold:</strong> {{ threshold }}</p>
+
+  {% if probability is not none %}
+    <p><strong>Bankruptcy Probability:</strong> {{ probability }} | <strong>Status:</strong> {{ prediction }}</p>
+    <h2>Top-5 Contributing Features</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Scaled Value</th><th>Contribution Proxy</th></tr></thead>
+      <tbody>
+        {% for item in top5 %}
+        <tr>
+          <td>{{ item.feature }}</td>
+          <td>{{ "%.4f"|format(item.scaled_value) }}</td>
+          <td>{{ "%.4f"|format(item.importance_score) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  {% if batch_rows %}
+    <table>
+      <thead><tr><th>Row</th><th>Probability</th><th>Prediction</th><th>Top Contributing Features</th></tr></thead>
+      <tbody>
+        {% for r in batch_rows %}
+        <tr>
+          <td>{{ r.row }}</td>
+          <td>{{ r.probability }}</td>
+          <td>{{ r.prediction }}</td>
+          <td>{{ r.top_features }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</body>
+</html>
